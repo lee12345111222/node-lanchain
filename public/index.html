@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 英语趣味学习 AI 助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> 英语趣味学习 AI 助手</h1>
+                <p class="subtitle">基于 LangChain 的智能英语学习平台</p>
+            </div>
+        </header>
+
+        <!-- 导航标签 -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="chat">
+                <i class="fas fa-comments"></i> 智能问答
+            </button>
+            <button class="tab-btn" data-tab="conversation">
+                <i class="fas fa-comment-dots"></i> 对话练习
+            </button>
+            <button class="tab-btn" data-tab="plan">
+                <i class="fas fa-calendar-check"></i> 学习计划
+            </button>
+            <button class="tab-btn" data-tab="exercise">
+                <i class="fas fa-pencil-alt"></i> 练习生成
+            </button>
+            <button class="tab-btn" data-tab="summary">
+                <i class="fas fa-book-reader"></i> 知识总结
+            </button>
+        </nav>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 智能问答标签页 -->
+            <div class="tab-content active" id="chat">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>👋 你好！我是你的英语学习助手。你可以问我任何关于英语学习的问题，比如语法、词汇、学习方法等。我会基于知识库为你提供准确的答案！</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            class="chat-input" 
+                            placeholder="输入你的问题，例如：什么是现在完成时？"
+                            autocomplete="off"
+                        >
+                        <button id="chatSendBtn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 对话练习标签页 -->
+            <div class="tab-content" id="conversation">
+                <div class="chat-container">
+                    <div class="chat-messages" id="conversationMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>💬 你好！我是 English Buddy，你的英语学习伙伴。我们可以用英语或中文对话，我会帮助你提高英语水平。让我们开始吧！</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="conversationInput" 
+                            class="chat-input" 
+                            placeholder="输入你的消息..."
+                            autocomplete="off"
+                        >
+                        <button id="conversationSendBtn" class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <button id="clearMemoryBtn" class="clear-btn" title="清除对话记忆">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习计划标签页 -->
+            <div class="tab-content" id="plan">
+                <div class="form-container">
+                    <h2><i class="fas fa-calendar-check"></i> 生成个性化学习计划</h2>
+                    <form id="planForm">
+                        <div class="form-group">
+                            <label for="planGoal">
+                                <i class="fas fa-bullseye"></i> 学习目标
+                            </label>
+                            <input 
+                                type="text" 
+                                id="planGoal" 
+                                placeholder="例如：提高英语口语、准备雅思考试、通过英语四级"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="planLevel">
+                                <i class="fas fa-signal"></i> 当前水平
+                            </label>
+                            <select id="planLevel" required>
+                                <option value="初级">初级</option>
+                                <option value="中级" selected>中级</option>
+                                <option value="高级">高级</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="planTime">
+                                <i class="fas fa-clock"></i> 可用时间
+                            </label>
+                            <input 
+                                type="text" 
+                                id="planTime" 
+                                placeholder="例如：每天1小时、每周5小时"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-magic"></i> 生成学习计划
+                        </button>
+                    </form>
+                    <div id="planResult" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- 练习生成标签页 -->
+            <div class="tab-content" id="exercise">
+                <div class="form-container">
+                    <h2><i class="fas fa-pencil-alt"></i> 生成练习题</h2>
+                    <form id="exerciseForm">
+                        <div class="form-group">
+                            <label for="exerciseTopic">
+                                <i class="fas fa-book"></i> 知识点
+                            </label>
+                            <input 
+                                type="text" 
+                                id="exerciseTopic" 
+                                placeholder="例如：现在完成时、日常词汇、英语语法"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseDifficulty">
+                                <i class="fas fa-signal"></i> 难度级别
+                            </label>
+                            <select id="exerciseDifficulty" required>
+                                <option value="初级">初级</option>
+                                <option value="中级" selected>中级</option>
+                                <option value="高级">高级</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-magic"></i> 生成练习题
+                        </button>
+                    </form>
+                    <div id="exerciseResult" class="result-container"></div>
+                </div>
+            </div>
+
+            <!-- 知识总结标签页 -->
+            <div class="tab-content" id="summary">
+                <div class="form-container">
+                    <h2><i class="fas fa-book-reader"></i> 知识点总结</h2>
+                    <form id="summaryForm">
+                        <div class="form-group">
+                            <label for="summaryTopic">
+                                <i class="fas fa-lightbulb"></i> 主题
+                            </label>
+                            <input 
+                                type="text" 
+                                id="summaryTopic" 
+                                placeholder="例如：英语时态、日常词汇、学习方法"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-magic"></i> 生成总结
+                        </button>
+                    </form>
+                    <div id="summaryResult" class="result-container"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 加载提示 -->
+        <div id="loading" class="loading hidden">
+            <div class="loading-spinner"></div>
+            <p>AI 正在思考中...</p>
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="errorToast" class="toast error hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorMessage"></span>
+        </div>
+
+        <!-- 成功提示 -->
+        <div id="successToast" class="toast success hidden">
+            <i class="fas fa-check-circle"></i>
+            <span id="successMessage"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+

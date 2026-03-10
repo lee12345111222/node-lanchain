@@ -1,0 +1,35 @@
+{
+  "name": "english-learning-ai",
+  "version": "1.0.0",
+  "description": "基于 LangChain 的英语趣味学习 AI 应用",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node src/scripts/test.js",
+    "example": "node examples/usage.js",
+    "init-kb": "node src/scripts/initKnowledgeBase.js"
+  },
+  "keywords": [
+    "langchain",
+    "ai",
+    "english-learning",
+    "vector-database"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "@langchain/community": "^0.3.0",
+    "langchain": "^0.3.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}
+
